@@ -1,4 +1,12 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { CreateUserDTO } from './dto';
 
 let USERS: CreateUserDTO[] = [];
@@ -24,41 +32,25 @@ export class UsersallController {
     return USERS.find((user) => user.id === +id);
   }
 
-  
-//   @Put(':id')
-//   updateUser(@Param('id') id: number, @Body() updateUserDTO: CreateUserDTO) {
-//     console.log(USERS);
-//     const useridx =  USERS.findIndex((user) => +user.id == +id);
+  @Put(':id')
+  updateUser(@Param('id') id: number, @Body() updateUserDTO: CreateUserDTO) {
+    console.log(USERS);
 
-//     if(!useridx){
-//         return "user not found";
-//     }
-//     USERS[useridx] = updateUserDTO;
-//     return USERS[useridx];
-//   }
+    const useridx = USERS.findIndex((user) => +user.id === +id);
 
-@Put(':id')
-updateUser(@Param('id') id: number, @Body() updateUserDTO: CreateUserDTO) {
-  console.log(USERS);
+    if (useridx === -1) {
+      return 'User not found';
+    }
 
-  const useridx = USERS.findIndex((user) => +user.id === +id);
-
-  if (useridx === -1) {
-    return "User not found";
+    USERS[useridx] = { ...USERS[useridx], ...updateUserDTO };
+    return USERS[useridx];
   }
 
-  USERS[useridx] = { ...USERS[useridx], ...updateUserDTO }; // ✅ Merge old + new data
-  return USERS[useridx];
-}
-
-
-  
   @Delete(':id')
   deleteUser(@Param('id') id: number) {
     console.log(USERS);
-    USERS =  USERS.filter((user) => +user.id == +id);
+    USERS = USERS.filter((user) => +user.id == +id);
     console.log(USERS);
-     return 'user deleted successfully';
+    return 'user deleted successfully';
   }
-
 }

@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Headers, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Headers,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
 
 interface VideoParams {
   id: number;
@@ -9,13 +17,11 @@ interface QueryParams {
   name: string;
 }
 
-interface videoDTO{
-  name:string;
+interface videoDTO {
+  name: string;
   tag: string;
-  date:Date;
+  date: Date;
 }
-
-
 
 @Controller('/users')
 export class UsersController {
@@ -40,16 +46,16 @@ export class UsersController {
   @Get('/videos/headers')
   getVideoHeader(@Headers() headers: Record<string, any>) {
     console.log(headers);
-    // console.log(headers.name, headers.id);
+    console.log(headers.name, headers.id);
     return 'Success';
   }
 
   @Post('/videos')
-  addVideo(@Body() requestdata: videoDTO){
+  addVideo(@Body() requestdata: videoDTO) {
     console.log(requestdata);
-    console.log(requestdata.name,requestdata.tag,requestdata.date);
-return { "video added successfully":true}
-    
-
+    console.log(requestdata.name, requestdata.tag, requestdata.date);
+    return { 'video added successfully': true };
   }
+
+  
 }
